@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: liquid_nutrition_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: liquid_nutrition
+    ports:
+      - "3306:3306"
+    volumes:
+      - liquid_nutrition_data:/var/lib/mysql
+    # Schema duoc nap bang script ./run.sh (docker exec) de tranh van de file-sharing tren macOS.
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  liquid_nutrition_data:

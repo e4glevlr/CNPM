@@ -1,0 +1,111 @@
+package com.liquidnutrition.view.manager;
+
+import com.liquidnutrition.dao.ClientDAO;
+import com.liquidnutrition.model.Client;
+import com.liquidnutrition.model.User;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
+/** Quan ly khach hang: tim kiem, them, sua, xoa. */
+public class SearchClientFrm extends JFrame implements ActionListener {
+    private final User user;
+    private final ClientDAO clientDAO = new ClientDAO();
+
+    private final JTextField txtKeyword = new JTextField(20);
+    private final JButton btnSearch = new JButton("Tìm kiếm");
+    private final JButton btnAdd = new JButton("Thêm mới");
+    private final JButton btnEdit = new JButton("Sửa");
+    private final JButton btnDelete = new JButton("Xóa");
+    private final JButton btnBack = new JButton("Quay lại");
+
+    private final String[] cols = {"ID", "Họ tên", "SĐT", "Email", "Địa chỉ", "Cân nặng", "Chiều cao", "Bệnh lý"};
+    private final DefaultTableModel model = new DefaultTableModel(cols, 0) {
+        @Override public boolean isCellEditable(int r, int c) { return false; }
+    };
+    private final JTable table = new JTable(model);
+    private ArrayList<Client> listClient = new ArrayList<>();
+
+    public SearchClientFrm(User user) {
+        super("Quản lý Khách hàng");
+        this.user = user;
+
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("Tên / SĐT:"));
+        top.add(txtKeyword);
+        top.add(btnSearch);
+
+        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bottom.add(btnAdd);
+        bottom.add(btnEdit);
+        bottom.add(btnDelete);
+        bottom.add(btnBack);
+
+        add(top, BorderLayout.NORTH);
+        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(bottom, BorderLayout.SOUTH);
+
+        for (JButton b : new JButton[]{btnSearch, btnAdd, btnEdit, btnDelete, btnBack}) {
+            b.addActionListener(this);
+        }
+
+        setSize(880, 460);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        loadData("");
+    }
+
+    private void loadData(String keyword) {
+        listClient = clientDAO.searchClient(keyword);
+        model.setRowCount(0);
+        for (Client c : listClient) {
+            model.addRow(new Object[]{c.getId(), c.getFullName(), c.getPhoneNumber(), c.getEmail(),
+                    c.getAddress(), c.getWeight(), c.getHeight(), c.getHealthNote()});
+        }
+    }
+
+    private Client selected() {
+        int row = table.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn một khách hàng!");
+            return null;
+        }
+        return listClient.get(row);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object s = e.getSource();
+        if (s == btnSearch) {
+            loadData(txtKeyword.getText().trim());
+        } else if (s == btnAdd) {
+            new ClientInfoFrm(this, null).setVisible(true);
+        } else if (s == btnEdit) {
+            Client c = selected();
+            if (c != null) new ClientInfoFrm(this, c).setVisible(true);
+        } else if (s == btnDelete) {
+            Client c = selected();
+            if (c == null) return;
+            int ok = JOptionPane.showConfirmDialog(this, "Xóa khách \"" + c.getFullName() + "\"?",
+                    "Xác nhận", JOptionPane.YES_NO_OPTION);
+            if (ok == JOptionPane.YES_OPTION) {
+                if (clientDAO.deleteClient(c.getId())) {
+                    reload();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Xóa thất bại (khách đang có lịch hẹn)!");
+                }
+            }
+        } else if (s == btnBack) {
+            new ManagerHomeFrm(user).setVisible(true);
+            dispose();
+        }
+    }
+
+    void reload() {
+        loadData(txtKeyword.getText().trim());
+    }
+}

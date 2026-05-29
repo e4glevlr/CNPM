@@ -1,0 +1,24 @@
+package com.liquidnutrition;
+
+import com.formdev.flatlaf.FlatLightLaf;
+import com.liquidnutrition.view.LoginFrm;
+
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import java.awt.Font;
+
+/** Diem khoi chay ung dung Liquid Nutrition. */
+public class App {
+    public static void main(String[] args) {
+        // Look & Feel hien dai (FlatLaf) + vai tinh chinh cho dep hon
+        UIManager.put("Button.arc", 12);
+        UIManager.put("Component.arc", 12);
+        UIManager.put("TextComponent.arc", 8);
+        UIManager.put("ScrollBar.thumbArc", 8);
+        UIManager.put("TableHeader.height", 30);
+        UIManager.put("defaultFont", new Font("SansSerif", Font.PLAIN, 14));
+        FlatLightLaf.setup();
+
+        SwingUtilities.invokeLater(() -> new LoginFrm().setVisible(true));
+    }
+}
