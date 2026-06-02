@@ -16,8 +16,16 @@ public class App {
         UIManager.put("TextComponent.arc", 8);
         UIManager.put("ScrollBar.thumbArc", 8);
         UIManager.put("TableHeader.height", 30);
-        UIManager.put("defaultFont", new Font("SansSerif", Font.PLAIN, 14));
         FlatLightLaf.setup();
+
+        // Dung font he thong cua tung OS (Segoe UI tren Windows, SF tren macOS) de hien
+        // thi tieng Viet co dau dung chuan. Font logic "SansSerif" tren Windows co the
+        // thieu glyph -> chu bi loi (o vuong). Dat defaultFont SAU setup() theo huong
+        // dan FlatLaf, giu co chu 14.
+        Font uiFont = UIManager.getFont("Label.font");
+        if (uiFont != null) {
+            UIManager.put("defaultFont", uiFont.deriveFont(14f));
+        }
 
         SwingUtilities.invokeLater(() -> new LoginFrm().setVisible(true));
     }
