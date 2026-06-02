@@ -5,7 +5,7 @@ import com.liquidnutrition.booking.dao.BookingDAO;
 import com.liquidnutrition.payment.model.Bill;
 import com.liquidnutrition.booking.model.Booking;
 import com.liquidnutrition.booking.model.BookedPackage;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.util.Money;
 
 import javax.swing.*;

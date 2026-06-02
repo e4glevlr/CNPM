@@ -1,7 +1,7 @@
 package com.liquidnutrition.customer.dao;
 import com.liquidnutrition.common.dao.DAO;
 
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

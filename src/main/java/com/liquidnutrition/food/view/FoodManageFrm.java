@@ -3,7 +3,7 @@ import com.liquidnutrition.common.view.ManagerHomeFrm;
 
 import com.liquidnutrition.food.dao.FoodDAO;
 import com.liquidnutrition.food.model.Food;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

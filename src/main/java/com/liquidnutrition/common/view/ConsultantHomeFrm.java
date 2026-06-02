@@ -3,7 +3,7 @@ import com.liquidnutrition.payment.view.PaymentListFrm;
 import com.liquidnutrition.booking.view.SearchBookingFrm;
 import com.liquidnutrition.booking.view.BookSessionFrm;
 
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.view.LoginFrm;
 
 import javax.swing.*;

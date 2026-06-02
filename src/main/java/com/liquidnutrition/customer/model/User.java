@@ -1,4 +1,4 @@
-package com.liquidnutrition.common.model;
+package com.liquidnutrition.customer.model;
 
 import java.io.Serializable;
 

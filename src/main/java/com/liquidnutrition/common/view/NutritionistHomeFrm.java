@@ -1,7 +1,7 @@
 package com.liquidnutrition.common.view;
 import com.liquidnutrition.booking.view.SearchProfileFrm;
 
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.view.LoginFrm;
 
 import javax.swing.*;

@@ -4,7 +4,7 @@ import com.liquidnutrition.customer.view.SearchClientFrm;
 import com.liquidnutrition.food.view.PackageManageFrm;
 import com.liquidnutrition.food.view.FoodManageFrm;
 
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.view.LoginFrm;
 
 import javax.swing.*;

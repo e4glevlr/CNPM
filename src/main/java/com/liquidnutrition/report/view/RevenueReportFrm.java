@@ -2,7 +2,7 @@ package com.liquidnutrition.report.view;
 import com.liquidnutrition.common.view.ManagerReportFrm;
 
 import com.liquidnutrition.report.dao.StatDAO;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.report.model.RevenueStat;
 import com.liquidnutrition.common.util.DateUtil;
 import com.liquidnutrition.common.util.Money;

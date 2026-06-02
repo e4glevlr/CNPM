@@ -3,7 +3,7 @@ package com.liquidnutrition.booking.view;
 import com.liquidnutrition.booking.dao.BookingDAO;
 import com.liquidnutrition.customer.dao.UserDAO;
 import com.liquidnutrition.booking.model.Booking;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import javax.swing.*;
 import java.awt.*;

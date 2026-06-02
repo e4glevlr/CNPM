@@ -1,7 +1,7 @@
 package com.liquidnutrition.customer.view;
 
 import com.liquidnutrition.customer.dao.ClientDAO;
-import com.liquidnutrition.common.model.Client;
+import com.liquidnutrition.customer.model.Client;
 
 import javax.swing.*;
 import java.awt.*;

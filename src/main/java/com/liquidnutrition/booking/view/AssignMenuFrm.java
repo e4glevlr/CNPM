@@ -5,7 +5,7 @@ import com.liquidnutrition.booking.model.AssignedMenu;
 import com.liquidnutrition.booking.model.Booking;
 import com.liquidnutrition.food.model.Food;
 import com.liquidnutrition.booking.model.MenuItem;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

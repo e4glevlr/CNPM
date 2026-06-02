@@ -2,7 +2,7 @@ package com.liquidnutrition.payment.view;
 import com.liquidnutrition.common.view.ManagerReportFrm;
 
 import com.liquidnutrition.payment.dao.PackageStatDAO;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.payment.model.PackageStat;
 import com.liquidnutrition.common.util.DateUtil;
 import com.liquidnutrition.common.util.Money;

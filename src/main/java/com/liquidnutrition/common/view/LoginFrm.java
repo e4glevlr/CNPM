@@ -1,7 +1,7 @@
 package com.liquidnutrition.common.view;
 
 import com.liquidnutrition.customer.dao.UserDAO;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.view.ConsultantHomeFrm;
 import com.liquidnutrition.common.view.ManagerHomeFrm;
 import com.liquidnutrition.common.view.NutritionistHomeFrm;

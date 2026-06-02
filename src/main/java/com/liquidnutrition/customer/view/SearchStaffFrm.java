@@ -2,7 +2,7 @@ package com.liquidnutrition.customer.view;
 import com.liquidnutrition.common.view.ManagerHomeFrm;
 
 import com.liquidnutrition.customer.dao.UserDAO;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

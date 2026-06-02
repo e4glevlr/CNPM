@@ -3,9 +3,9 @@ import com.liquidnutrition.common.dao.DAO;
 
 import com.liquidnutrition.booking.model.Booking;
 import com.liquidnutrition.booking.model.BookedPackage;
-import com.liquidnutrition.common.model.Client;
+import com.liquidnutrition.customer.model.Client;
 import com.liquidnutrition.food.model.Package;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;

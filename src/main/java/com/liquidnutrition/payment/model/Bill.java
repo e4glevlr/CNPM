@@ -1,5 +1,5 @@
 package com.liquidnutrition.payment.model;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.booking.model.Booking;
 
 import java.io.Serializable;

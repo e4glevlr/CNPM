@@ -3,7 +3,7 @@ import com.liquidnutrition.common.view.ConsultantHomeFrm;
 
 import com.liquidnutrition.booking.dao.BookingDAO;
 import com.liquidnutrition.booking.model.Booking;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 import com.liquidnutrition.common.util.Money;
 
 import javax.swing.*;

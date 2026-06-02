@@ -1,5 +1,5 @@
 package com.liquidnutrition.booking.model;
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import java.io.Serializable;
 import java.sql.Timestamp;

@@ -3,7 +3,7 @@ import com.liquidnutrition.report.view.RevenueReportFrm;
 import com.liquidnutrition.report.view.TrafficStatFrm;
 import com.liquidnutrition.payment.view.PackageReportFrm;
 
-import com.liquidnutrition.common.model.User;
+import com.liquidnutrition.customer.model.User;
 
 import javax.swing.*;
 import java.awt.*;
