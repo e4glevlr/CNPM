@@ -1,6 +1,7 @@
 package com.liquidnutrition.dao;
+import com.liquidnutrition.food.dao.FoodDAO;
 
-import com.liquidnutrition.model.Food;
+import com.liquidnutrition.food.model.Food;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

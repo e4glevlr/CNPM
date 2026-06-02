@@ -1,6 +1,7 @@
 package com.liquidnutrition.dao;
+import com.liquidnutrition.booking.dao.BookingDAO;
 
-import com.liquidnutrition.model.Booking;
+import com.liquidnutrition.booking.model.Booking;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

@@ -1,7 +1,7 @@
 package com.liquidnutrition;
 
 import com.formdev.flatlaf.FlatLightLaf;
-import com.liquidnutrition.view.LoginFrm;
+import com.liquidnutrition.common.view.LoginFrm;
 
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;

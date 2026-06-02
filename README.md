@@ -52,24 +52,21 @@ mvn test
 ```
 > Test ở tầng DAO. Nếu không kết nối được MySQL, các test tự **bỏ qua** (assumeTrue) để build không fail.
 
-## 6. Cấu trúc dự án
+## 6. Cấu trúc dự án (tổ chức theo nhiệm vụ thành viên)
+
+Mã nguồn chia thành **5 module theo nhiệm vụ từng thành viên** + 1 package `common`. Mỗi module có cấu trúc con `model / dao / view`. Chi tiết phân công xem **[MEMBERS.md](MEMBERS.md)**.
+
 ```
 src/main/java/com/liquidnutrition/
-├── App.java                 # main → LoginFrm
-├── model/                   # Entity: User, Client, Food, Package, Booking,
-│   │                        #   BookedPackage, AssignedMenu, MenuItem, Bill
-│   └── report/              # DTO báo cáo: PackageStat, RevenueStat, TrafficStat
-├── dao/                     # DAO + lớp cơ sở kết nối (Singleton Connection)
-│   └── DAO, UserDAO, ClientDAO, FoodDAO, PackageDAO,
-│       BookingDAO, AssignedMenuDAO, BillDAO, StatDAO
-├── util/                    # Money (VND), DateUtil (dd/MM/yyyy)
-└── view/                    # Swing GUI, chia theo vai trò
-    ├── LoginFrm
-    ├── manager/             # Home + quản lý món/gói/khách/nhân viên + 3 báo cáo
-    ├── consultant/          # Home + đặt lịch / sửa lịch / thanh toán
-    └── nutritionist/        # Home + thiết lập thực đơn
-db/init.sql                  # Schema hợp nhất + dữ liệu mẫu
-docker-compose.yml           # MySQL 8
+├── App.java         # điểm khởi chạy (FlatLaf → LoginFrm)
+├── common/          # DÙNG CHUNG: DAO, User, Client, util, các màn hình Home/Login/Menu
+├── food/            # Lưu Đức Anh   — quản lý món ăn & gói tư vấn
+├── customer/        # Nguyễn Gia Bách — quản lý khách hàng & nhân viên
+├── booking/         # Toản          — đặt lịch, sửa lịch, thiết lập thực đơn
+├── report/          # Trương Gia Bảo — báo cáo khung giờ & doanh thu tháng
+└── payment/         # Phan Anh       — thanh toán & báo cáo gói bán chạy
+db/init.sql          # Schema hợp nhất + dữ liệu mẫu
+docker-compose.yml   # MySQL 8
 ```
 
 ## 7. Bản đồ Use case → Module (theo các thành viên trong tài liệu)
