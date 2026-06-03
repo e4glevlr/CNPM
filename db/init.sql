@@ -4,6 +4,10 @@
 --  Tổng hợp từ thiết kế của: Đức Anh, Bách, Toản, Gia Bảo, Phan Anh
 --  LƯU Ý: file lưu UTF-8; khi nạp bằng dòng lệnh thêm --default-character-set=utf8mb4
 -- =====================================================================
+-- Bao dam ket noi client dung utf8mb4 du nap bang cong cu nao (Workbench, mysql
+-- client, source...) -> tieng Viet khong bi loi khi khong truyen --default-character-set.
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS liquid_nutrition
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE liquid_nutrition;
