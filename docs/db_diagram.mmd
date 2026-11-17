@@ -1,0 +1,97 @@
+%% =====================================================================
+%%  Liquid Nutrition - DB Diagram (Mermaid ER)
+%%  Cach dung:
+%%   - Dan vao https://mermaid.live  -> xem & export PNG/SVG, hoac
+%%   - Chen truc tiep vao file .md (GitHub/VSCode render duoc).
+%% =====================================================================
+erDiagram
+    tblUser ||--o{ tblBooking       : "phu trach"
+    tblClient ||--o{ tblBooking     : "dat lich"
+    tblBooking ||--o{ tblBookedPackage : "gom"
+    tblPackage ||--o{ tblBookedPackage : "thuoc"
+    tblBooking ||--o{ tblAssignedMenu  : "co thuc don"
+    tblUser ||--o{ tblAssignedMenu  : "thiet lap"
+    tblAssignedMenu ||--o{ tblMenuItem : "gom"
+    tblFood ||--o{ tblMenuItem      : "duoc dung"
+    tblBooking ||--|| tblBill       : "xuat hoa don (1-1)"
+    tblUser ||--o{ tblBill          : "lap hoa don"
+
+    tblUser {
+        int id PK
+        varchar username UK
+        varchar password
+        varchar fullName
+        varchar role
+        varchar phoneNumber
+        varchar email
+        text note
+    }
+    tblClient {
+        int id PK
+        varchar fullName
+        varchar phoneNumber
+        varchar email
+        varchar address
+        float weight
+        float height
+        text healthNote
+    }
+    tblFood {
+        int id PK
+        varchar foodCode UK
+        varchar category
+        varchar name
+        varchar description
+        float calories
+        float protein
+        float carbs
+        float fat
+        float fiber
+    }
+    tblPackage {
+        int id PK
+        varchar packageCode UK
+        varchar name
+        int maxDuration
+        varchar description
+        decimal price
+    }
+    tblBooking {
+        int id PK
+        int client_id FK
+        int user_id FK
+        date bookDate
+        time bookTime
+        varchar healthGoal
+        varchar status
+        decimal totalAmount
+    }
+    tblBookedPackage {
+        int id PK
+        int booking_id FK
+        int package_id FK
+        int quantity
+        decimal price
+    }
+    tblAssignedMenu {
+        int id PK
+        int booking_id FK
+        int user_id FK
+        datetime assignedDate
+        float totalCalories
+    }
+    tblMenuItem {
+        int id PK
+        int menu_id FK
+        int food_id FK
+        float quantity
+        float currentCalories
+    }
+    tblBill {
+        int id PK
+        int booking_id FK "UNIQUE"
+        int user_id FK
+        date exportDate
+        decimal totalAmount
+        varchar paymentMethod
+    }

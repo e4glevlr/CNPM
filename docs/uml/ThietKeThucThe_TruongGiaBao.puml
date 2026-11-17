@@ -1,0 +1,100 @@
+@startuml ThietKeThucThe_TruongGiaBao
+' ============================================================
+'  BIEU DO LOP THUC THE (Entity Design)
+'  Pham vi: Truong Gia Bao - Module Bao cao thong ke
+'  UC1: Xem bao cao doanh thu theo thang
+'  UC2: Xem thong ke luong khach theo khung gio
+' ============================================================
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classFontName "SansSerif"
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor #F7FBFF
+    BorderColor #2C6FB0
+    ArrowColor #2C6FB0
+    HeaderBackgroundColor #DCE9F7
+}
+
+title Thiet ke thuc the - Module Bao cao thong ke (Truong Gia Bao)
+
+' ---------- THUC THE NGUON (luu vat ly trong CSDL) ----------
+package "Thuc the nguon (CSDL)" <<Database>> {
+
+  class Booking <<Entity>> {
+    - id : int
+    - bookDate : Date
+    - bookTime : Time
+    - healthGoal : String
+    - status : String
+    - totalAmount : double
+    --
+    + STATUS_PENDING = "Cho tu van"
+    + STATUS_PAID = "Da thanh toan"
+    + STATUS_CANCELLED = "Da huy"
+    --
+    + calculateTotal() : double
+  }
+
+  class Bill <<Entity>> {
+    - id : int
+    - exportDate : Date
+    - totalAmount : double
+    - paymentMethod : String
+  }
+
+  Bill "1" -- "1" Booking : phat sinh tu >
+}
+
+' ---------- THUC THE LOGIC / DTO (gia tri dan xuat) ----------
+package "Thuc the logic - DTO bao cao\n(gia tri DAN XUAT, khong luu bang)" <<Cloud>> {
+
+  class RevenueStat <<DTO>> {
+    - month : int
+    - year : int
+    - totalBookings : int
+    - totalRevenue : double
+    --
+    + RevenueStat(month, year, totalBookings, totalRevenue)
+    + getMonth() : int
+    + getYear() : int
+    + getTotalBookings() : int
+    + getTotalRevenue() : double
+  }
+
+  class TrafficStat <<DTO>> {
+    - timeFrame : String
+    - customerCount : int
+    - avgRevenue : double
+    - totalRevenue : double
+    --
+    + TrafficStat(timeFrame, customerCount, avgRevenue, totalRevenue)
+    + getTimeFrame() : String
+    + getCustomerCount() : int
+    + getAvgRevenue() : double
+    + getTotalRevenue() : double
+  }
+}
+
+' ---------- LOP TRUY VAN TONG HOP (Control/DAO) ----------
+class StatDAO <<DAO>> {
+    + getMonthlyRevenue(start : Date, end : Date) : ArrayList<RevenueStat>
+    + getCustomerTrafficByTime(start : Date, end : Date) : ArrayList<TrafficStat>
+}
+
+' ---------- QUAN HE ----------
+StatDAO ..> RevenueStat : <<create>>
+StatDAO ..> TrafficStat : <<create>>
+
+RevenueStat ..> Bill : "<<derived>>\nSUM(totalAmount), COUNT\nGROUP BY YEAR, MONTH"
+TrafficStat ..> Booking : "<<derived>>\nCOUNT, SUM, AVG\nGROUP BY HOUR(bookTime)\n(loai tru 'Da huy')"
+
+note bottom of StatDAO
+  Doanh thu va luong khach la **thuoc tinh dan xuat**:
+  tong hop bang ham SQL (SUM/COUNT/AVG/GROUP BY)
+  tai thoi diem xem bao cao - khong luu thanh bang rieng.
+end note
+
+@enduml

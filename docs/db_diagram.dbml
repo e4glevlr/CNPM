@@ -1,0 +1,98 @@
+// =====================================================================
+//  Liquid Nutrition - DB Diagram (DBML)
+//  Cach dung: mo https://dbdiagram.io  ->  dan toan bo file nay vao
+//  -> so do ERD tu dong sinh ra (keo tha, export PNG/PDF/SQL).
+// =====================================================================
+
+Project liquid_nutrition {
+  database_type: 'MySQL'
+  Note: 'He thong quan ly trung tam dinh duong Liquid Nutrition'
+}
+
+Table tblUser {
+  id          int [pk, increment]
+  username    varchar(50)  [not null, unique]
+  password    varchar(100) [not null]
+  fullName    varchar(100) [not null]
+  role        varchar(20)  [not null, note: 'Manager / Consultant / Nutritionist']
+  phoneNumber varchar(20)
+  email       varchar(100)
+  note        text
+}
+
+Table tblClient {
+  id          int [pk, increment]
+  fullName    varchar(100) [not null]
+  phoneNumber varchar(20)
+  email       varchar(100)
+  address     varchar(200)
+  weight      float
+  height      float
+  healthNote  text
+}
+
+Table tblFood {
+  id          int [pk, increment]
+  foodCode    varchar(20)  [not null, unique]
+  category    varchar(50)
+  name        varchar(100) [not null]
+  description varchar(255)
+  calories    float [not null, default: 0]
+  protein     float [default: 0]
+  carbs       float [default: 0]
+  fat         float [default: 0]
+  fiber       float [default: 0]
+}
+
+Table tblPackage {
+  id          int [pk, increment]
+  packageCode varchar(20)  [not null, unique]
+  name        varchar(100) [not null]
+  maxDuration int [default: 0, note: 'thoi luong toi da (ngay)']
+  description varchar(500)
+  price       decimal(18,2) [not null, default: 0]
+}
+
+Table tblBooking {
+  id          int [pk, increment]
+  client_id   int [not null, ref: > tblClient.id]
+  user_id     int [not null, ref: > tblUser.id, note: 'chuyen gia/nhan vien phu trach']
+  bookDate    date [not null]
+  bookTime    time [not null]
+  healthGoal  varchar(500)
+  status      varchar(20) [not null, default: 'Cho tu van']
+  totalAmount decimal(18,2) [not null, default: 0]
+}
+
+Table tblBookedPackage {
+  id         int [pk, increment]
+  booking_id int [not null, ref: > tblBooking.id]
+  package_id int [not null, ref: > tblPackage.id]
+  quantity   int [not null, default: 1]
+  price      decimal(18,2) [not null, default: 0, note: 'don gia chot tai thoi diem dat']
+}
+
+Table tblAssignedMenu {
+  id            int [pk, increment]
+  booking_id    int [not null, ref: > tblBooking.id]
+  user_id       int [not null, ref: > tblUser.id, note: 'chuyen gia thiet lap']
+  assignedDate  datetime [not null]
+  totalCalories float [default: 0]
+}
+
+Table tblMenuItem {
+  id              int [pk, increment]
+  menu_id         int [not null, ref: > tblAssignedMenu.id]
+  food_id         int [not null, ref: > tblFood.id]
+  quantity        float [not null, default: 1, note: 'so khau phan']
+  currentCalories float [default: 0]
+}
+
+Table tblBill {
+  id            int [pk, increment]
+  booking_id    int [not null, unique, ref: - tblBooking.id, note: 'moi luot dich vu chi 1 hoa don (1-1)']
+  user_id       int [not null, ref: > tblUser.id, note: 'nhan vien lap hoa don']
+  exportDate    date [not null]
+  totalAmount   decimal(18,2) [not null, default: 0]
+  paymentMethod varchar(30) [default: 'Tien mat']
+}

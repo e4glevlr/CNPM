@@ -1,7 +1,5 @@
 package com.liquidnutrition.common.view;
 import com.liquidnutrition.report.view.RevenueReportFrm;
-import com.liquidnutrition.report.view.TrafficStatFrm;
-import com.liquidnutrition.payment.view.PackageReportFrm;
 
 import com.liquidnutrition.customer.model.User;
 
@@ -13,7 +11,6 @@ import java.awt.event.ActionListener;
 /** Menu chon loai bao cao thong ke. */
 public class ManagerReportFrm extends JFrame implements ActionListener {
     private final User user;
-    private final JButton btnBestSelling = new JButton("Thống kê giáo án/gói bán chạy");
     private final JButton btnTraffic = new JButton("Thống kê lượng khách theo khung giờ");
     private final JButton btnRevenue = new JButton("Báo cáo doanh thu theo tháng");
     private final JButton btnBack = new JButton("Quay lại");
@@ -22,17 +19,16 @@ public class ManagerReportFrm extends JFrame implements ActionListener {
         super("Xem báo cáo thống kê");
         this.user = user;
 
-        JPanel panel = new JPanel(new GridLayout(5, 1, 8, 8));
+        JPanel panel = new JPanel(new GridLayout(4, 1, 8, 8));
         panel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
         JLabel title = new JLabel("CHỌN LOẠI BÁO CÁO");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 15f));
         panel.add(title);
-        panel.add(btnBestSelling);
         panel.add(btnTraffic);
         panel.add(btnRevenue);
         panel.add(btnBack);
 
-        for (JButton b : new JButton[]{btnBestSelling, btnTraffic, btnRevenue, btnBack}) {
+        for (JButton b : new JButton[]{btnTraffic, btnRevenue, btnBack}) {
             b.addActionListener(this);
         }
 
@@ -46,14 +42,11 @@ public class ManagerReportFrm extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         Object s = e.getSource();
-        if (s == btnBestSelling) {
-            new PackageReportFrm(user).setVisible(true);
-            dispose();
-        } else if (s == btnTraffic) {
-            new TrafficStatFrm(user).setVisible(true);
+        if (s == btnTraffic) {
+            new RevenueReportFrm(user, RevenueReportFrm.OPT_TRAFFIC).setVisible(true);
             dispose();
         } else if (s == btnRevenue) {
-            new RevenueReportFrm(user).setVisible(true);
+            new RevenueReportFrm(user, RevenueReportFrm.OPT_REVENUE).setVisible(true);
             dispose();
         } else if (s == btnBack) {
             new ManagerHomeFrm(user).setVisible(true);

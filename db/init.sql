@@ -1,11 +1,4 @@
--- =====================================================================
---  Liquid Nutrition - Schema CSDL hợp nhất (MySQL 8.x)
---  Hệ thống quản lý trung tâm dinh dưỡng - Nhập môn CNPM
---  Tổng hợp từ thiết kế của: Đức Anh, Bách, Toản, Gia Bảo, Phan Anh
---  LƯU Ý: file lưu UTF-8; khi nạp bằng dòng lệnh thêm --default-character-set=utf8mb4
--- =====================================================================
--- Bao dam ket noi client dung utf8mb4 du nap bang cong cu nao (Workbench, mysql
--- client, source...) -> tieng Viet khong bi loi khi khong truyen --default-character-set.
+
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS liquid_nutrition
@@ -191,3 +184,53 @@ INSERT INTO tblMenuItem (menu_id, food_id, quantity, currentCalories) VALUES
 (1, 1, 1, 165),
 (1, 4, 1, 34),
 (1, 3, 1, 111);
+
+-- =====================================================================
+--  DỮ LIỆU DEMO BÁO CÁO (Trương Gia Bảo)
+--  Mục tiêu: làm phong phú 2 báo cáo
+--    1) Doanh thu theo tháng  -> trải hóa đơn ra Jan..Jun/2026
+--    2) Lượng khách theo khung giờ -> nhiều khung giờ, kèm 1 lịch "Đã hủy"
+--  Lưu ý: KHÔNG đụng tới dữ liệu tháng 4/2026 cũ (để StatDAOTest vẫn pass).
+--  Các booking dưới đây có id 7..18 (tiếp nối booking id 1..6 ở trên).
+-- =====================================================================
+INSERT INTO tblBooking (client_id, user_id, bookDate, bookTime, healthGoal, status, totalAmount) VALUES
+(2, 4, '2026-01-15', '08:00:00', 'Giảm mỡ bụng',            'Đã thanh toán', 2000000), -- id 7
+(3, 5, '2026-01-20', '11:00:00', 'Tăng cơ nền tảng',        'Đã thanh toán', 4000000), -- id 8
+(1, 4, '2026-02-10', '09:00:00', 'Giảm cân cấp tốc',        'Đã thanh toán', 3500000), -- id 9
+(4, 5, '2026-02-18', '14:00:00', 'Kiểm soát đường huyết',   'Đã thanh toán', 5000000), -- id 10
+(2, 4, '2026-03-05', '10:00:00', 'Duy trì vóc dáng',        'Đã thanh toán', 2000000), -- id 11
+(3, 5, '2026-03-22', '16:00:00', 'Tăng cơ giai đoạn 1',     'Đã thanh toán', 4000000), -- id 12
+(1, 4, '2026-05-08', '08:00:00', 'Giảm cân sau Tết',        'Đã thanh toán', 3500000), -- id 13
+(4, 5, '2026-05-25', '11:00:00', 'Dinh dưỡng tim mạch',     'Đã thanh toán', 5000000), -- id 14
+(2, 4, '2026-06-12', '09:00:00', 'Giảm cân mùa hè',         'Đã thanh toán', 2000000), -- id 15
+(3, 5, '2026-06-19', '14:00:00', 'Tăng cơ mùa hè',          'Đã thanh toán', 4000000), -- id 16
+(1, 4, '2026-06-28', '16:00:00', 'Tư vấn giảm cân',         'Đã hủy',        2000000), -- id 17 (loại trừ)
+(4, 5, '2026-06-30', '10:00:00', 'Khám dinh dưỡng',         'Chờ tư vấn',    5000000); -- id 18 (chưa có hóa đơn)
+
+INSERT INTO tblBookedPackage (booking_id, package_id, quantity, price) VALUES
+(7, 1, 1, 2000000),
+(8, 3, 1, 4000000),
+(9, 2, 1, 3500000),
+(10, 4, 1, 5000000),
+(11, 1, 1, 2000000),
+(12, 3, 1, 4000000),
+(13, 2, 1, 3500000),
+(14, 4, 1, 5000000),
+(15, 1, 1, 2000000),
+(16, 3, 1, 4000000),
+(17, 1, 1, 2000000),
+(18, 4, 1, 5000000);
+
+-- Hóa đơn cho các booking đã thanh toán id 7..16 (mỗi tháng vài hóa đơn).
+-- Booking 17 (Đã hủy) và 18 (Chờ tư vấn) cố ý KHÔNG có hóa đơn.
+INSERT INTO tblBill (booking_id, user_id, exportDate, totalAmount, paymentMethod) VALUES
+(7,  2, '2026-01-15', 2000000, 'Tiền mặt'),
+(8,  3, '2026-01-20', 4000000, 'Chuyển khoản'),
+(9,  2, '2026-02-10', 3500000, 'Tiền mặt'),
+(10, 3, '2026-02-18', 5000000, 'Chuyển khoản'),
+(11, 2, '2026-03-05', 2000000, 'Tiền mặt'),
+(12, 3, '2026-03-22', 4000000, 'Chuyển khoản'),
+(13, 2, '2026-05-08', 3500000, 'Tiền mặt'),
+(14, 3, '2026-05-25', 5000000, 'Chuyển khoản'),
+(15, 2, '2026-06-12', 2000000, 'Tiền mặt'),
+(16, 3, '2026-06-19', 4000000, 'Chuyển khoản');
